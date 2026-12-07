@@ -55,7 +55,7 @@
                 <ul>
                     <li>Lunes: Suprema al horno c/papas <span class="info-btn" onclick="openModal('suprema_horno')">+info</span></li>
                     <li>Martes: Ñoquis pomodoro <span class="info-btn" onclick="openModal('noquis')">+info</span></li>
-                    <li>Miércoles: Hamburguesas c/cuñas de papa al horno <span class="info-btn" onclick="openModal('hamburguesa')">+info</span></li>
+                    <li>Miércoles: Tarta de choclo cremoso <span class="info-btn" onclick="openModal('tarta_choclo')">+info</span></li>
                     <li>Jueves: Cazuela de pollo c/trocitos de calabaza y arroz <span class="info-btn" onclick="openModal('cazuela')">+info</span></li>
                     <li>Viernes: Albóndigas en salsa con puré de papa cremoso <span class="info-btn" onclick="openModal('albondigas')">+info</span></li>
                 </ul>
@@ -66,7 +66,7 @@
                 <ul>
                     <li>Lunes: Milanesas de pollo c/puré de calabaza <span class="info-btn" onclick="openModal('mila_pollo')">+info</span></li>
                     <li>Martes: Tirabuzones "a la crema" de vegetales <span class="info-btn" onclick="openModal('tirabuzones')">+info</span></li>
-                    <li>Miércoles: Tarta J&Q y choclo <span class="info-btn" onclick="openModal('tarta_jq')">+info</span></li>
+                    <li>Miércoles: Tarta J&Q <span class="info-btn" onclick="openModal('tarta_jq')">+info</span></li>
                     <li>Jueves: Carne al horno con papas rústicas <span class="info-btn" onclick="openModal('carne_horno')">+info</span></li>
                     <li>Viernes: Chow Fan de pollo <span class="info-btn" onclick="openModal('chow_fan')">+info</span></li>
                 </ul>
@@ -76,7 +76,7 @@
                 <h3>Semana 4: Cierre Premium</h3>
                 <ul>
                     <li>Lunes: Pastel de calabaza y pollo <span class="info-btn" onclick="openModal('pastel_calabaza')">+info</span></li>
-                    <li>Martes: Ravioles salsa rosa <span class="info-btn" onclick="openModal('ravioles')">+info</span></li>
+                    <li>Martes: Canelones de Ricota salsa rosa <span class="info-btn" onclick="openModal('canelones_ricota')">+info</span></li>
                     <li>Miércoles: Suprema Napolitana <span class="info-btn" onclick="openModal('suprema')">+info</span></li>
                     <li>Jueves: Burritos de carne <span class="info-btn" onclick="openModal('burritos')">+info</span></li>
                     <li>Viernes: Empanadas de pollo <span class="info-btn" onclick="openModal('empanadas')">+info</span></li>
@@ -99,7 +99,7 @@
             
             <div style="background: #fff3cd; padding: 15px; border-radius: 8px; margin: 20px 0; border: 1px solid #ffeeba;">
                 <p style="font-size: 0.85rem; color: #856404;">
-                    <i class="fa-solid fa-circle-info"></i> <strong>Importante:</strong> Tenes un (1) cambio por semana y se realizan hasta el <strong>miércoles a las 20:00 hs</strong>. Costo adicional: <strong>$3.750</strong>.
+                    <i class="fa-solid fa-circle-info"></i> <strong>Importante:</strong> Tenes un (1) cambio por semana y se realizan hasta el <strong>miércoles a las 20:00 hs</strong>. Costo adicional: <strong>$4.000</strong>.
                 </p>
             </div>
 
@@ -114,12 +114,12 @@
                         <option value="" disabled selected>Seleccione una opción...</option>
                         <option value="Suprema al horno c/papas">Suprema al horno c/papas</option>
                         <option value="Milanesitas de carne al horno c/puré mixto">Milanesitas de carne al horno c/puré mixto</option>
-                        <option value="Ravioles salsa rosa">Ravioles salsa rosa</option>
+                        <option value="Canelones de Ricota salsa rosa">Canelones de Ricota salsa rosa</option>
                         <option value="Nuggets de pollo caseros c/cubitos de batata asada">Nuggets de pollo caseros c/cubitos de batata asada</option>
                     </select>
                 </div>
                 <button type="button" onclick="enviarCambioWhatsApp()" class="btn-primary" style="width: 100%; margin-top: 10px; background-color: #25D366; border: none;">
-                    ENVIAR SOLICITUD (+ $3.750)
+                    ENVIAR SOLICITUD (+ $4.000)
                 </button>
             </form>
         </div>
@@ -138,7 +138,7 @@
             'risotto': { titulo: 'Risotto de Pollo', ingredientes: '• Arroz\n• Vegetales frescos', nutricion: '510 kcal', alergenos: 'LECHE', instrucciones: 'Microondas: 4 min.' },
             'suprema_horno': { titulo: 'Suprema al Horno', ingredientes: '• Pechuga\n• Papas naturales', nutricion: '485 kcal', alergenos: 'S/ALÉRGENOS', instrucciones: 'Microondas: 4 min.' },
             'noquis': { titulo: 'Ñoquis Pomodoro', ingredientes: '• Papa natural\n• Salsa casera', nutricion: '460 kcal', alergenos: 'TRIGO, HUEVO', instrucciones: 'Microondas: 3 min.' },
-            'hamburguesa': { titulo: 'Hamburguesas Caseras', ingredientes: '• 100% Vacuna\n• Cuñas de papa', nutricion: '550 kcal', alergenos: 'TRIGO', instrucciones: 'Microondas: 4 min.' },
+            'tarta_choclo': { titulo: 'Tarta de Choclo Cremosa', ingredientes: '• Choclo en grano y cremoso\n• Queso muzzarella\n• Masa casera', nutricion: '480 kcal', alergenos: 'TRIGO, LÁCTEOS, HUEVO', instrucciones: 'Microondas: 3 min.' },
             'cazuela': { titulo: 'Cazuela de Pollo', ingredientes: '• Pollo y calabaza\n• Arroz', nutricion: '470 kcal', alergenos: 'S/ALÉRGENOS', instrucciones: 'Microondas: 5 min.' },
             'albondigas': { titulo: 'Albóndigas con Puré', ingredientes: '• Carne magra\n• Puré cremoso', nutricion: '530 kcal', alergenos: 'TRIGO, LECHE', instrucciones: 'Microondas: 5 min.' },
             'mila_pollo': { titulo: 'Milanesas de Pollo', ingredientes: '• Pechuga fresca\n• Calabaza asada', nutricion: '495 kcal', alergenos: 'TRIGO, HUEVO', instrucciones: 'Microondas: 4 min.' },
@@ -147,11 +147,11 @@
             'carne_horno': { titulo: 'Carne al Horno', ingredientes: '• Cocción lenta\n• Papas rústicas', nutricion: '560 kcal', alergenos: 'S/ALÉRGENOS', instrucciones: 'Microondas: 5 min.' },
             'chow_fan': { titulo: 'Chow Fan Pollo', ingredientes: '• Arroz salteado\n• Vegetales', nutricion: '505 kcal', alergenos: 'SOJA, HUEVO', instrucciones: 'Microondas: 4 min.' },
             'pastel_calabaza': { titulo: 'Pastel de Calabaza', ingredientes: '• Pollo desmechado\n• Calabaza', nutricion: '440 kcal', alergenos: 'LECHE', instrucciones: 'Microondas: 5 min.' },
-            'ravioles': { titulo: 'Ravioles Rosa', ingredientes: '• Espinaca y ricota\n• Salsa rosa', nutricion: '490 kcal', alergenos: 'TRIGO, LECHE', instrucciones: 'Microondas: 4 min.' },
+            'canelones_ricota': { titulo: 'Canelones de Ricota', ingredientes: '• Masa casera de panqueques\n• Rellenos de ricota fresca\n• Salsa fileto / blanca', nutricion: '510 kcal', alergenos: 'TRIGO, LECHE, HUEVO', instrucciones: 'Microondas: 4 min.' },
             'suprema': { titulo: 'Suprema Napolitana', ingredientes: '• Pechuga rebozada\n• Muzzarella', nutricion: '570 kcal', alergenos: 'TRIGO, LECHE', instrucciones: 'Microondas: 5 min.' },
             'burritos': { titulo: 'Burritos de Carne', ingredientes: '• Tortilla trigo\n• Carne y arroz', nutricion: '525 kcal', alergenos: 'TRIGO', instrucciones: 'Microondas: 3 min.' },
             'empanadas': { titulo: 'Empanadas de Pollo', ingredientes: '• Masa horneada\n• Pollo jugoso', nutricion: '510 kcal', alergenos: 'TRIGO, HUEVO', instrucciones: 'Horno 8 min.' }
-        };
+};
 
         function openModal(key) {
             const data = infoPlatos[key];
