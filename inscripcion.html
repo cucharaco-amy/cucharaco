@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscripción - Cuchara & Co.</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=1.2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         .form-section { border-bottom: 1px solid var(--trigo); margin-bottom: 30px; padding-bottom: 10px; margin-top: 20px; }
@@ -70,7 +70,7 @@
         
         <div class="menu-grid" style="grid-template-columns: 1fr; max-width: 700px; margin: 0 auto;">
             <div class="menu-card" style="text-align: left; padding: 40px; border-top: 5px solid var(--verde);">
-                <form id="inscriptionForm" action="https://script.google.com/macros/s/AKfycbzTx5zzmG9l5FCvVmlwVcjUR9sSFGEtjv17NuXRT1SfaXzR00ps4qnIiFoPbfG_Gr3L/exec" method="POST">
+                <form id="inscriptionForm" action="https://script.google.com/macros/s/AKfycbx1AqF13kEZrUyiqZ-Dgrmthn7t3xqz7ogv1deQsnPUtHWwQp9XxINjsIPlp_LhdQgA/exec" method="POST">
                     
                     <div class="form-section"><h3>Tipo de Servicio</h3></div>
                     <div class="form-group">
@@ -140,7 +140,7 @@
                         <div class="form-group">
                             <label>Plan Elegido</label>
                             <select name="Servicio_Plan" id="selectorPlan" required>
-                                <option value="Promo Lanzamiento">Promo Lanzamiento (Westminster)</option>
+                                <option value="Promo Lanzamiento">Promo Lanzamiento (Westminster - Feb 2027)</option>
                                 <option value="Pack Semanal">Pack Semanal Particular</option>
                             </select>
                         </div>
@@ -163,8 +163,7 @@
         <div id="modalInfoPlanes" class="modal">
             <div class="modal-content">
                 <span class="close-button" onclick="confirmarYIrAlCarrito()">&times;</span>
-                <div id="infoPlanDinamica">
-                    </div>
+                <div id="infoPlanDinamica"></div>
                 <button type="button" class="btn-primary" onclick="confirmarYIrAlCarrito()" style="width: 100%; margin-top: 20px; border: none; cursor: pointer;">CONFIRMAR Y CONTINUAR</button>
             </div>
         </div>
@@ -197,7 +196,23 @@
     </footer>
 
     <script>
+        const TARIFAS = {
+            "Promo Lanzamiento": {
+                titulo: "Promo Lanzamiento Westminster (Feb 2027)",
+                individual: 9900,
+                semanal: 44000,
+                mensual: 165000
+            },
+            "Pack Semanal": {
+                titulo: "Plan Semanal Particular",
+                individual: 12100,
+                semanal: 54000,
+                mensual: 202000
+            }
+        };
+
         let precioSemanal = 0;
+        let precioMensual = 0;
         let planFinal = "";
 
         function restaurarBoton(btnSubmit) {
@@ -228,13 +243,11 @@
 
         window.onload = toggleCampos;
 
-        // Al hacer Submit, primero enviamos a Google Sheets y LUEGO mostramos el popup
         document.getElementById('inscriptionForm').onsubmit = function(e) {
             e.preventDefault();
             const form = e.target;
             const btnSubmit = form.querySelector('button[type="submit"]');
             
-            // Bloqueamos botón mientras procesa Google Sheets
             btnSubmit.disabled = true;
             btnSubmit.innerText = "PROCESANDO DATOS...";
 
@@ -243,7 +256,7 @@
             .then(response => response.text())
             .then(result => {
                 if (result === "CUPO_LLENO") {
-                    alert("Lo sentimos, hemos alcanzado el cupo máximo.");
+                    alert("Lo sentimos, hemos alcanzado el cupo máximo de 25 clientes.");
                     restaurarBoton(btnSubmit);
                 } else {
                     restaurarBoton(btnSubmit);
@@ -260,27 +273,20 @@
         function prepararPopup() {
             const plan = document.getElementById('selectorPlan').value;
             const infoDiv = document.getElementById('infoPlanDinamica');
+            const tarifa = TARIFAS[plan];
+            
             planFinal = plan;
+            precioSemanal = tarifa.semanal;
+            precioMensual = tarifa.mensual;
 
-            if (plan === "Promo Lanzamiento") {
-                precioSemanal = 44000;
-                infoDiv.innerHTML = `
-                    <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">Plan Lanzamiento Westminster</h2>
-                    <p><strong>Costo por vianda:</strong> $9.900</p>
-                    <p><strong>Costo Semanal (5 días):</strong> $44.000</p>
-                    <p style="margin-top:10px;"><strong>Cierre de pedidos:</strong> Miércoles 20:00 hs.</p>
-                    <p><strong>Día de entrega:</strong> Domingos por la tarde.</p>
-                `;
-            } else {
-                precioSemanal = 54000;
-                infoDiv.innerHTML = `
-                    <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">Plan Semanal Particular</h2>
-                    <p><strong>Costo por vianda:</strong> $12.100</p>
-                    <p><strong>Costo Semanal (5 días):</strong> $54.000</p>
-                    <p style="margin-top:10px;"><strong>Cierre de pedidos:</strong> Miércoles 20:00 hs.</p>
-                    <p><strong>Día de entrega:</strong> Domingos por la tarde.</p>
-                `;
-            }
+            infoDiv.innerHTML = `
+                <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">${tarifa.titulo}</h2>
+                <p><strong>Vianda individual:</strong> $${tarifa.individual.toLocaleString('es-AR')}</p>
+                <p><strong>Pack Semanal (5 días):</strong> $${tarifa.semanal.toLocaleString('es-AR')}</p>
+                <p><strong>Pack Mensual (4 semanas / 20 días):</strong> $${tarifa.mensual.toLocaleString('es-AR')}</p>
+                <p style="margin-top:10px;"><strong>Cierre de pedidos:</strong> Miércoles 20:00 hs.</p>
+                <p><strong>Día de entrega:</strong> Domingos por la tarde.</p>
+            `;
 
             document.getElementById('modalInfoPlanes').style.display = "block";
         }
@@ -292,13 +298,23 @@
             document.getElementById('seccionCarrito').scrollIntoView({ behavior: 'smooth' });
         }
 
+        function calcularMonto(semanas) {
+            const meses = Math.floor(semanas / 4);
+            const semanasRestantes = semanas % 4;
+            return (meses * precioMensual) + (semanasRestantes * precioSemanal);
+        }
+
         function actualizarTotal() {
-            const semanas = document.getElementById('cantSemanas').value;
-            const total = semanas * precioSemanal;
+            const semanas = Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1);
+            const total = calcularMonto(semanas);
+            const tienePromoMensual = semanas >= 4;
             
             document.getElementById('detalleItems').innerHTML = `
                 <p style="font-size: 1.1rem; margin-bottom: 5px;"><strong>${planFinal}</strong></p>
-                <p style="color: #666; font-size: 0.9rem;">Costo semanal: $${precioSemanal.toLocaleString('es-AR')}</p>
+                <p style="color: #666; font-size: 0.9rem;">
+                    Costo semanal: $${precioSemanal.toLocaleString('es-AR')}
+                    ${tienePromoMensual ? `<br><span style="color: var(--verde); font-weight: 600;">✓ Descuento Pack Mensual aplicado ($${precioMensual.toLocaleString('es-AR')} c/ 4 semanas)</span>` : ''}
+                </p>
             `;
             document.getElementById('montoTotal').innerText = `$${total.toLocaleString('es-AR')}`;
         }
@@ -306,8 +322,8 @@
         function enviarPedidoWhatsApp() {
             const form = document.getElementById('inscriptionForm');
             const responsable = document.getElementById('inputNombreResponsable').value;
-            const semanas = document.getElementById('cantSemanas').value;
-            const total = semanas * precioSemanal;
+            const semanas = Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1);
+            const total = calcularMonto(semanas);
             const pago = document.getElementById('selectorPago').value;
             
             const mensajeWS = `*Pedido de Inscripción - Cuchara %26 Co*%0A` +
@@ -321,7 +337,6 @@
             window.open(`https://wa.me/5491131445518?text=${mensajeWS}`, '_blank');
             alert("¡Pedido enviado por WhatsApp!");
             
-            // Opcional: resetear todo
             form.reset();
             document.getElementById('seccionCarrito').style.display = "none";
             const btnSubmit = form.querySelector('button[type="submit"]');
@@ -329,7 +344,6 @@
             toggleCampos();
         }
 
-        // Si cierran el modal clickeando afuera, igual van al carrito (según tu pedido)
         window.onclick = function(event) {
             const modal = document.getElementById('modalInfoPlanes');
             if (event.target == modal) {
