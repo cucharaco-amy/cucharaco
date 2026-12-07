@@ -139,11 +139,22 @@
                     <div class="row">
                         <div class="form-group">
                             <label>Plan Elegido</label>
-                            <select name="Servicio_Plan" id="selectorPlan" required>
+                            <select name="Servicio_Plan" id="selectorPlan" required onchange="sincronizarCalculos()">
                                 <option value="Promo Lanzamiento">Promo Lanzamiento (Westminster - Feb 2027)</option>
                                 <option value="Pack Semanal">Pack Semanal Particular</option>
                             </select>
                         </div>
+                        <div class="form-group">
+                            <label>Cantidad de Combos Semanales</label>
+                            <select name="Cantidad_Semanas" id="selectorSemanas" required onchange="sincronizarDesdeForm()">
+                                <option value="1" selected>1 semana (1 combo)</option>
+                                <option value="2">2 semanas (2 combos)</option>
+                                <option value="3">3 semanas (3 combos)</option>
+                                <option value="4">4 semanas (Combo Mensual)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row">
                         <div class="form-group">
                             <label>Método de Pago</label>
                             <select name="Servicio_Pago" id="selectorPago" required>
@@ -151,7 +162,13 @@
                                 <option value="Efectivo">Efectivo</option>
                             </select>
                         </div>
+                        <div class="form-group">
+                            <label>Total Estimado</label>
+                            <input type="text" id="previewTotalForm" readonly style="background: #f4f4f4; font-weight: 600; color: var(--verde);">
+                        </div>
                     </div>
+
+                    <input type="hidden" name="Monto_Total" id="inputMontoTotal">
 
                     <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 20px; margin-top: 30px; font-size: 1rem; letter-spacing: 2px;">
                         CONFIRMAR ALTA DE SERVICIO
@@ -176,7 +193,7 @@
                 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                     <label style="font-weight: 600; color: #333;">Semanas a adquirir:</label>
-                    <input type="number" id="cantSemanas" value="1" min="1" onchange="actualizarTotal()" style="width: 70px; padding: 8px; border: 1px solid var(--trigo); text-align: center;">
+                    <input type="number" id="cantSemanas" value="1" min="1" onchange="sincronizarDesdeCarrito()" style="width: 70px; padding: 8px; border: 1px solid var(--trigo); text-align: center;">
                 </div>
 
                 <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 1.4rem; color: var(--verde); background: #f9f9f9; padding: 15px;">
@@ -197,25 +214,70 @@
 
     <script>
         const TARIFAS = {
-    "Promo Lanzamiento": {
-        titulo: "Promo Lanzamiento Westminster (Feb 2027)",
-        semanal: 44000,
-        mensual: 165000
-    },
-    "Pack Semanal": {
-        titulo: "Plan Particular",
-        semanal: 54000,
-        mensual: 202000
-    }
-};
+            "Promo Lanzamiento": {
+                titulo: "Promo Lanzamiento Westminster (Feb 2027)",
+                semanal: 44000,
+                mensual: 165000
+            },
+            "Pack Semanal": {
+                titulo: "Plan Particular",
+                semanal: 54000,
+                mensual: 202000
+            }
+        };
 
-        let precioSemanal = 0;
-        let precioMensual = 0;
-        let planFinal = "";
+        let precioSemanal = 44000;
+        let precioMensual = 165000;
+        let planFinal = "Promo Lanzamiento";
 
         function restaurarBoton(btnSubmit) {
             btnSubmit.disabled = false;
             btnSubmit.innerText = "CONFIRMAR ALTA DE SERVICIO";
+        }
+
+        function calcularMonto(semanas) {
+            const meses = Math.floor(semanas / 4);
+            const semanasRestantes = semanas % 4;
+            return (meses * precioMensual) + (semanasRestantes * precioSemanal);
+        }
+
+        function sincronizarCalculos() {
+            planFinal = document.getElementById('selectorPlan').value;
+            const tarifa = TARIFAS[planFinal];
+            precioSemanal = tarifa.semanal;
+            precioMensual = tarifa.mensual;
+
+            const semanas = Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1);
+            const total = calcularMonto(semanas);
+            const totalFormateado = `$${total.toLocaleString('es-AR')}`;
+
+            document.getElementById('previewTotalForm').value = totalFormateado;
+            document.getElementById('inputMontoTotal').value = total;
+            document.getElementById('montoTotal').innerText = totalFormateado;
+
+            const tienePromoMensual = semanas >= 4;
+            document.getElementById('detalleItems').innerHTML = `
+                <p style="font-size: 1.1rem; margin-bottom: 5px;"><strong>${planFinal}</strong></p>
+                <p style="color: #666; font-size: 0.9rem;">
+                    Combo semanal: $${precioSemanal.toLocaleString('es-AR')}
+                    ${tienePromoMensual ? `<br><span style="color: var(--verde); font-weight: 600;">✓ Combo Mensual aplicado ($${precioMensual.toLocaleString('es-AR')} c/ 4 semanas)</span>` : ''}
+                </p>
+            `;
+        }
+
+        function sincronizarDesdeForm() {
+            const semanasElegidas = parseInt(document.getElementById('selectorSemanas').value) || 1;
+            document.getElementById('cantSemanas').value = semanasElegidas;
+            sincronizarCalculos();
+        }
+
+        function sincronizarDesdeCarrito() {
+            const semanasCarrito = Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1);
+            const selectorSemanas = document.getElementById('selectorSemanas');
+            if ([1, 2, 3, 4].includes(semanasCarrito)) {
+                selectorSemanas.value = String(semanasCarrito);
+            }
+            sincronizarCalculos();
         }
 
         function toggleCampos() {
@@ -237,12 +299,18 @@
                 inputsAlumno.forEach(input => { input.required = true; });
                 selectorPlan.value = "Promo Lanzamiento";
             }
+            sincronizarCalculos();
         }
 
-        window.onload = toggleCampos;
+        window.onload = function() {
+            toggleCampos();
+            sincronizarCalculos();
+        };
 
         document.getElementById('inscriptionForm').onsubmit = function(e) {
             e.preventDefault();
+            sincronizarCalculos();
+
             const form = e.target;
             const btnSubmit = form.querySelector('button[type="submit"]');
             
@@ -269,53 +337,31 @@
         };
 
         function prepararPopup() {
-    const plan = document.getElementById('selectorPlan').value;
-    const infoDiv = document.getElementById('infoPlanDinamica');
-    const tarifa = TARIFAS[plan];
-    
-    planFinal = plan;
-    precioSemanal = tarifa.semanal;
-    precioMensual = tarifa.mensual;
+            const plan = document.getElementById('selectorPlan').value;
+            const infoDiv = document.getElementById('infoPlanDinamica');
+            const tarifa = TARIFAS[plan];
+            const semanas = Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1);
+            const total = calcularMonto(semanas);
 
-    infoDiv.innerHTML = `
-        <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">${tarifa.titulo}</h2>
-        <p style="margin-bottom:10px;"><em>Trabajamos por combos semanales y mensuales (sin venta individual).</em></p>
-        <p><strong>Combo Semanal (5 viandas):</strong> $${tarifa.semanal.toLocaleString('es-AR')}</p>
-        <p><strong>Combo Mensual (20 viandas / 4 semanas):</strong> $${tarifa.mensual.toLocaleString('es-AR')}</p>
-        <p style="margin-top:10px;"><strong>Cambio de menú:</strong> Hasta 1 por semana (adicional <strong>$4.000</strong>).</p>
-        <p><strong>Cierre de pedidos y cambios:</strong> Miércoles 20:00 hs.</p>
-        <p><strong>Día de entrega:</strong> Domingos por la tarde.</p>
-    `;
+            infoDiv.innerHTML = `
+                <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">${tarifa.titulo}</h2>
+                <p style="margin-bottom:10px;"><em>Trabajamos por combos semanales y mensuales (sin venta individual).</em></p>
+                <p><strong>Combo Semanal (5 viandas):</strong> $${tarifa.semanal.toLocaleString('es-AR')}</p>
+                <p><strong>Combo Mensual (20 viandas / 4 semanas):</strong> $${tarifa.mensual.toLocaleString('es-AR')}</p>
+                <p style="margin-top:10px;"><strong>Semanas seleccionadas:</strong> ${semanas} (Total: <strong>$${total.toLocaleString('es-AR')}</strong>)</p>
+                <p><strong>Cambio de menú:</strong> Hasta 1 por semana (adicional <strong>$4.000</strong>).</p>
+                <p><strong>Cierre de pedidos y cambios:</strong> Miércoles 20:00 hs.</p>
+                <p><strong>Día de entrega:</strong> Domingos por la tarde.</p>
+            `;
 
-    document.getElementById('modalInfoPlanes').style.display = "block";
-}
+            document.getElementById('modalInfoPlanes').style.display = "block";
+        }
 
         function confirmarYIrAlCarrito() {
             document.getElementById('modalInfoPlanes').style.display = "none";
             document.getElementById('seccionCarrito').style.display = "block";
-            actualizarTotal();
+            sincronizarCalculos();
             document.getElementById('seccionCarrito').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        function calcularMonto(semanas) {
-            const meses = Math.floor(semanas / 4);
-            const semanasRestantes = semanas % 4;
-            return (meses * precioMensual) + (semanasRestantes * precioSemanal);
-        }
-
-        function actualizarTotal() {
-            const semanas = Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1);
-            const total = calcularMonto(semanas);
-            const tienePromoMensual = semanas >= 4;
-            
-            document.getElementById('detalleItems').innerHTML = `
-                <p style="font-size: 1.1rem; margin-bottom: 5px;"><strong>${planFinal}</strong></p>
-                <p style="color: #666; font-size: 0.9rem;">
-                    Costo semanal: $${precioSemanal.toLocaleString('es-AR')}
-                    ${tienePromoMensual ? `<br><span style="color: var(--verde); font-weight: 600;">✓ Descuento Pack Mensual aplicado ($${precioMensual.toLocaleString('es-AR')} c/ 4 semanas)</span>` : ''}
-                </p>
-            `;
-            document.getElementById('montoTotal').innerText = `$${total.toLocaleString('es-AR')}`;
         }
 
         function enviarPedidoWhatsApp() {
@@ -337,6 +383,7 @@
             alert("¡Pedido enviado por WhatsApp!");
             
             form.reset();
+            document.getElementById('cantSemanas').value = 1;
             document.getElementById('seccionCarrito').style.display = "none";
             const btnSubmit = form.querySelector('button[type="submit"]');
             restaurarBoton(btnSubmit);
