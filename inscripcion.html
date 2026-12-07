@@ -197,19 +197,17 @@
 
     <script>
         const TARIFAS = {
-            "Promo Lanzamiento": {
-                titulo: "Promo Lanzamiento Westminster (Feb 2027)",
-                individual: 9900,
-                semanal: 44000,
-                mensual: 165000
-            },
-            "Pack Semanal": {
-                titulo: "Plan Semanal Particular",
-                individual: 12100,
-                semanal: 54000,
-                mensual: 202000
-            }
-        };
+    "Promo Lanzamiento": {
+        titulo: "Promo Lanzamiento Westminster (Feb 2027)",
+        semanal: 44000,
+        mensual: 165000
+    },
+    "Pack Semanal": {
+        titulo: "Plan Particular",
+        semanal: 54000,
+        mensual: 202000
+    }
+};
 
         let precioSemanal = 0;
         let precioMensual = 0;
@@ -271,25 +269,26 @@
         };
 
         function prepararPopup() {
-            const plan = document.getElementById('selectorPlan').value;
-            const infoDiv = document.getElementById('infoPlanDinamica');
-            const tarifa = TARIFAS[plan];
-            
-            planFinal = plan;
-            precioSemanal = tarifa.semanal;
-            precioMensual = tarifa.mensual;
+    const plan = document.getElementById('selectorPlan').value;
+    const infoDiv = document.getElementById('infoPlanDinamica');
+    const tarifa = TARIFAS[plan];
+    
+    planFinal = plan;
+    precioSemanal = tarifa.semanal;
+    precioMensual = tarifa.mensual;
 
-            infoDiv.innerHTML = `
-                <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">${tarifa.titulo}</h2>
-                <p><strong>Vianda individual:</strong> $${tarifa.individual.toLocaleString('es-AR')}</p>
-                <p><strong>Pack Semanal (5 días):</strong> $${tarifa.semanal.toLocaleString('es-AR')}</p>
-                <p><strong>Pack Mensual (4 semanas / 20 días):</strong> $${tarifa.mensual.toLocaleString('es-AR')}</p>
-                <p style="margin-top:10px;"><strong>Cierre de pedidos:</strong> Miércoles 20:00 hs.</p>
-                <p><strong>Día de entrega:</strong> Domingos por la tarde.</p>
-            `;
+    infoDiv.innerHTML = `
+        <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">${tarifa.titulo}</h2>
+        <p style="margin-bottom:10px;"><em>Trabajamos por combos semanales y mensuales (sin venta individual).</em></p>
+        <p><strong>Combo Semanal (5 viandas):</strong> $${tarifa.semanal.toLocaleString('es-AR')}</p>
+        <p><strong>Combo Mensual (20 viandas / 4 semanas):</strong> $${tarifa.mensual.toLocaleString('es-AR')}</p>
+        <p style="margin-top:10px;"><strong>Cambio de menú:</strong> Hasta 1 por semana (adicional <strong>$4.000</strong>).</p>
+        <p><strong>Cierre de pedidos y cambios:</strong> Miércoles 20:00 hs.</p>
+        <p><strong>Día de entrega:</strong> Domingos por la tarde.</p>
+    `;
 
-            document.getElementById('modalInfoPlanes').style.display = "block";
-        }
+    document.getElementById('modalInfoPlanes').style.display = "block";
+}
 
         function confirmarYIrAlCarrito() {
             document.getElementById('modalInfoPlanes').style.display = "none";
