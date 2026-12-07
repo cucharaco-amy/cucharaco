@@ -193,15 +193,21 @@
     </main>
 
     <footer style="background: var(--verde);">
-        <p style="letter-spacing: 2px; color: var(--crema); font-size: 0.7rem; font-weight: 600;">© 2026 CUCHARA & CO. — BUENOS AIRES</p>
+        <p style="letter-spacing: 2px; color: var(--crema); font-size: 0.7rem; font-weight: 600;">© 2027 CUCHARA & CO. — BUENOS AIRES</p>
     </footer>
 
     <script>
         let precioSemanal = 0;
         let planFinal = "";
 
+        function restaurarBoton(btnSubmit) {
+            btnSubmit.disabled = false;
+            btnSubmit.innerText = "CONFIRMAR ALTA DE SERVICIO";
+        }
+
         function toggleCampos() {
             const servicio = document.getElementById('selectorServicio').value;
+            const selectorPlan = document.getElementById('selectorPlan');
             const seccionAlumno = document.getElementById('seccionAlumno');
             const inputsAlumno = [
                 document.getElementById('inputAlumnoNombre'),
@@ -212,9 +218,11 @@
             if (servicio === 'Particular') {
                 seccionAlumno.classList.add('hidden');
                 inputsAlumno.forEach(input => { input.required = false; input.value = ""; });
+                selectorPlan.value = "Pack Semanal";
             } else {
                 seccionAlumno.classList.remove('hidden');
                 inputsAlumno.forEach(input => { input.required = true; });
+                selectorPlan.value = "Promo Lanzamiento";
             }
         }
 
@@ -236,15 +244,15 @@
             .then(result => {
                 if (result === "CUPO_LLENO") {
                     alert("Lo sentimos, hemos alcanzado el cupo máximo.");
-                    btnSubmit.disabled = false;
-                    btnSubmit.innerText = "CONFIRMAR ALTA DE SERVICIO";
+                    restaurarBoton(btnSubmit);
                 } else {
-                    // Si Google Sheets salió bien, preparamos el Popup
+                    restaurarBoton(btnSubmit);
                     prepararPopup();
                 }
             })
             .catch(() => {
                 alert("Error al registrar datos. Se procederá con el pedido igualmente.");
+                restaurarBoton(btnSubmit);
                 prepararPopup();
             });
         };
@@ -255,20 +263,20 @@
             planFinal = plan;
 
             if (plan === "Promo Lanzamiento") {
-                precioSemanal = 50000;
+                precioSemanal = 44000;
                 infoDiv.innerHTML = `
                     <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">Plan Lanzamiento Westminster</h2>
-                    <p><strong>Costo por vianda:</strong> $10.000</p>
-                    <p><strong>Costo Semanal (5 días):</strong> $50.000</p>
+                    <p><strong>Costo por vianda:</strong> $9.900</p>
+                    <p><strong>Costo Semanal (5 días):</strong> $44.000</p>
                     <p style="margin-top:10px;"><strong>Cierre de pedidos:</strong> Miércoles 20:00 hs.</p>
                     <p><strong>Día de entrega:</strong> Domingos por la tarde.</p>
                 `;
             } else {
-                precioSemanal = 55000;
+                precioSemanal = 54000;
                 infoDiv.innerHTML = `
                     <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">Plan Semanal Particular</h2>
-                    <p><strong>Costo por vianda:</strong> $11.000</p>
-                    <p><strong>Costo Semanal (5 días):</strong> $55.000</p>
+                    <p><strong>Costo por vianda:</strong> $12.100</p>
+                    <p><strong>Costo Semanal (5 días):</strong> $54.000</p>
                     <p style="margin-top:10px;"><strong>Cierre de pedidos:</strong> Miércoles 20:00 hs.</p>
                     <p><strong>Día de entrega:</strong> Domingos por la tarde.</p>
                 `;
@@ -317,8 +325,7 @@
             form.reset();
             document.getElementById('seccionCarrito').style.display = "none";
             const btnSubmit = form.querySelector('button[type="submit"]');
-            btnSubmit.disabled = false;
-            btnSubmit.innerText = "CONFIRMAR ALTA DE SERVICIO";
+            restaurarBoton(btnSubmit);
             toggleCampos();
         }
 
