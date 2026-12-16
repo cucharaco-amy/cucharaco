@@ -10,6 +10,10 @@
 /* --- RESET & BASE --- */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
+html {
+    scroll-behavior: smooth; /* Desplazamiento suave al escanear un QR */
+}
+
 body {
     font-family: 'Montserrat', sans-serif;
     background-color: var(--crema);
@@ -40,34 +44,31 @@ body {
 /* --- NAVEGACIÓN UNIFICADA (TEXTO + CARRITO + WHATSAPP) --- */
 .nav-links {
     display: flex;
-    align-items: center; /* Centra verticalmente texto e íconos */
-    gap: 25px;           /* Espacio equilibrado entre ítems */
+    align-items: center;
+    gap: 25px;
     list-style: none;
 }
 
 .nav-links i {
-    font-size: 1.2rem;   /* Tamaño ideal para los íconos */
+    font-size: 1.2rem;
     transition: transform 0.3s ease;
-    display: flex;       /* Ayuda a que el ícono se centre bien */
+    display: flex;
 }
 
-/* Efecto hover general para los íconos */
 .nav-links a:hover i {
     transform: scale(1.2);
 }
 
-/* Color específico para el CARRITO */
 .cart-link i {
     color: var(--verde);
 }
 
-/* Color específico para WHATSAPP */
 .nav-whatsapp i {
-    color: #25D366; /* Verde original de WhatsApp */
+    color: #25D366;
 }
 
 .nav-whatsapp:hover i {
-    color: #128C7E; /* Verde oscuro al pasar el mouse */
+    color: #128C7E;
 }
 
 /* --- SECCIÓN MENÚ & CUADRÍCULA --- */
@@ -81,7 +82,7 @@ body {
 
 .menu-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr); /* Fuerza 2 columnas */
+    grid-template-columns: repeat(2, 1fr);
     gap: 30px;
     max-width: 1000px;
     margin: 0 auto 60px;
@@ -93,6 +94,7 @@ body {
     border-radius: 8px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.03);
     border-top: 4px solid var(--trigo);
+    scroll-margin-top: 40px;
 }
 
 .menu-card h3 {
@@ -111,6 +113,18 @@ body {
     justify-content: space-between;
     align-items: center;
     font-size: 0.9rem;
+    padding: 8px 10px;
+    border-radius: 6px;
+    scroll-margin-top: 100px; /* Evita que el plato quede pegado al borde superior */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- RESALTADO AUTOMÁTICO AL ABRIR DESDE QR (#id-del-plato) --- */
+.menu-card li:target,
+.menu-card:target {
+    background-color: rgba(197, 160, 89, 0.16);
+    outline: 2px solid var(--trigo);
+    box-shadow: 0 4px 15px rgba(27, 48, 34, 0.12);
 }
 
 /* Botones generales */
@@ -184,7 +198,7 @@ body {
     border-radius: 12px;
     position: relative;
     border-top: 6px solid var(--trigo);
-    text-align: center; /* Asegura que el texto informativo esté centrado */
+    text-align: center;
 }
 
 .close-button {
@@ -212,18 +226,17 @@ footer {
 }
 
 /* --- HERO SLIDER ANIMATION --- */
-/* --- HERO SLIDER REPARADO --- */
 .hero-slider {
     position: relative;
-    height: 70vh; /* Alto equilibrado para PC y Celular */
+    height: 70vh;
     width: 100%;
     overflow: hidden;
-    background-color: var(--verde); /* Solo se ve si fallan las fotos */
+    background-color: var(--verde);
 }
 
 .slide-track {
     display: flex;
-    width: 500%; /* Para 5 fotos (4 + 1 repetida) */
+    width: 500%;
     height: 100%;
     animation: scroll 25s linear infinite;
 }
@@ -232,10 +245,9 @@ footer {
     width: 20%; 
     height: 100%;
     object-fit: cover;
-    opacity: 0.5; /* Esto es clave: oscurece la foto para que el texto resalte */
+    opacity: 0.5;
 }
 
-/* Marca de agua - LA AJUSTAMOS PARA QUE NO TAPE */
 .hero-bg-logo {
     position: absolute;
     top: 50%;
@@ -243,43 +255,9 @@ footer {
     transform: translate(-50%, -50%);
     height: 60%;
     width: auto;
-    opacity: 0.15; /* Muy sutil */
+    opacity: 0.15;
     pointer-events: none;
-    z-index: 2; /* Por encima de las fotos, debajo del texto */
-}
-
-.hero-text {
-    position: absolute;
-    top: 55%; /* Bajamos un poco el texto para no tapar el centro del logo */
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: white;
-    z-index: 10;
-    width: 90%;
-    background: none !important; /* Eliminamos cualquier fondo accidental */
-}
-
-.hero-text h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2rem, 8vw, 3.5rem);
-    text-shadow: 2px 2px 10px rgba(0,0,0,0.7); /* Sombra para legibilidad */
-    margin-bottom: 20px;
-}
-
-/* AJUSTE PARA CELULARES */
-@media (max-width: 600px) {
-    .hero-slider {
-        height: 60vh; /* Un poco más bajo en móvil para que se vea el menú */
-    }
-    .hero-bg-logo {
-        height: 40%; /* Logo más chico en móvil */
-    }
-}
-
-@keyframes scroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(calc(-100% * 3 / 4)); } 
+    z-index: 2;
 }
 
 .hero-text {
@@ -298,6 +276,20 @@ footer {
     font-size: clamp(2.5rem, 8vw, 4rem);
     text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
     margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+    .hero-slider {
+        height: 60vh;
+    }
+    .hero-bg-logo {
+        height: 40%;
+    }
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(calc(-100% * 3 / 4)); } 
 }
 
 /* --- FEATURES GRID (LANÚS/BANFIELD) --- */
@@ -324,6 +316,7 @@ footer {
     color: var(--trigo);
     margin-bottom: 20px;
 }
+
 #formCambioMenu .form-group {
     margin-bottom: 15px;
     text-align: left;
@@ -345,7 +338,8 @@ footer {
     border-radius: 4px;
     font-family: 'Montserrat', sans-serif;
 }
-/* --- ESTILOS DE LA SECCIÓN DE CARRITO (NUEVO) --- */
+
+/* --- ESTILOS DE LA SECCIÓN DE CARRITO --- */
 #seccionCarrito .btn-primary:hover {
     background-color: #128C7E !important;
     border-color: #128C7E !important;
@@ -357,6 +351,7 @@ footer {
     border-color: var(--verde);
     box-shadow: 0 0 5px rgba(27, 48, 34, 0.2);
 }
+
 /* --- ESTILOS FAQ (ACORDEÓN) --- */
 .faq-item {
     background: var(--blanco);
@@ -381,7 +376,7 @@ footer {
 }
 
 .faq-item summary::after {
-    content: '\f067'; /* Ícono plus de FontAwesome */
+    content: '\f067';
     font-family: 'Font Awesome 6 Free';
     font-weight: 900;
     color: var(--trigo);
@@ -389,7 +384,7 @@ footer {
 }
 
 .faq-item[open] summary::after {
-    transform: rotate(45deg); /* Gira el plus para que parezca una X */
+    transform: rotate(45deg);
 }
 
 .faq-content {
