@@ -42,7 +42,6 @@ function cerrarPopup() {
 }
 
 // --- 2. LÓGICA DE CAMBIO DE MENÚ (MENÚ) ---
-
 function abrirModalCambio(e) {
     if (e) e.preventDefault();
     
@@ -91,14 +90,17 @@ function enviarCambioWhatsApp() {
 }
 
 // --- 3. INICIALIZACIÓN ---
-window.onload = function() {
+window.addEventListener('load', function() {
     verificarCupo();
-};
+});
 
-// Cerrar modales al hacer clic fuera de la caja
-window.onclick = function(event) {
+// Cerrar cualquier modal al hacer clic fuera de la caja
+window.addEventListener('click', function(event) {
     const modalCambio = document.getElementById('modalCambioMenu');
     const modalCupo = document.getElementById('popupCupo');
-    if (event.target === modalCambio) cerrarModalCambio();
-    if (event.target === modalCupo) cerrarPopup();
-};
+    const modalInfo = document.getElementById('infoModal');
+    
+    if (modalCambio && event.target === modalCambio) cerrarModalCambio();
+    if (modalCupo && event.target === modalCupo) cerrarPopup();
+    if (modalInfo && event.target === modalInfo && typeof closeModal === 'function') closeModal();
+});
