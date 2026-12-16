@@ -86,7 +86,7 @@
     </main>
 
     <div id="infoModal" class="modal">
-        <div class="modal-content">
+        <div class="modal-content" style="max-width: 520px; padding: 30px 25px;">
             <span class="close-button" onclick="closeModal()">&times;</span>
             <div id="modalBody"></div>
         </div>
@@ -131,37 +131,201 @@
 
     <script>
         const infoPlatos = {
-            'mila_carne': { titulo: 'Milanesitas de Carne', ingredientes: '• Nalga magra\n• Puré mixto', nutricion: '520 kcal', alergenos: 'TRIGO, HUEVO', instrucciones: 'Microondas: 5 min.' },
-            'penne_bolo': { titulo: 'Penne Rigate Bolognesa', ingredientes: '• Carne vacuna\n• Tomate natural', nutricion: '580 kcal', alergenos: 'TRIGO', instrucciones: 'Microondas: 4 min.' },
-            'nuggets': { titulo: 'Nuggets Caseros', ingredientes: '• Pechuga de pollo\n• Batatas asadas', nutricion: '490 kcal', alergenos: 'TRIGO, HUEVO', instrucciones: 'Horno 10 min.' },
-            'pastel_papa': { titulo: 'Pastel de Papa', ingredientes: '• Carne magra\n• Puré natural', nutricion: '590 kcal', alergenos: 'LECHE, HUEVO', instrucciones: 'Microondas: 5 min.' },
-            'risotto': { titulo: 'Risotto de Pollo', ingredientes: '• Arroz\n• Vegetales frescos', nutricion: '510 kcal', alergenos: 'LECHE', instrucciones: 'Microondas: 4 min.' },
-            'suprema_horno': { titulo: 'Suprema al Horno', ingredientes: '• Pechuga\n• Papas naturales', nutricion: '485 kcal', alergenos: 'S/ALÉRGENOS', instrucciones: 'Microondas: 4 min.' },
-            'noquis': { titulo: 'Ñoquis Pomodoro', ingredientes: '• Papa natural\n• Salsa casera', nutricion: '460 kcal', alergenos: 'TRIGO, HUEVO', instrucciones: 'Microondas: 3 min.' },
-            'tarta_choclo': { titulo: 'Tarta de Choclo Cremosa', ingredientes: '• Choclo en grano y cremoso\n• Queso muzzarella\n• Masa casera', nutricion: '480 kcal', alergenos: 'TRIGO, LÁCTEOS, HUEVO', instrucciones: 'Microondas: 3 min.' },
-            'cazuela': { titulo: 'Cazuela de Pollo', ingredientes: '• Pollo y calabaza\n• Arroz', nutricion: '470 kcal', alergenos: 'S/ALÉRGENOS', instrucciones: 'Microondas: 5 min.' },
-            'albondigas': { titulo: 'Albóndigas con Puré', ingredientes: '• Carne magra\n• Puré cremoso', nutricion: '530 kcal', alergenos: 'TRIGO, LECHE', instrucciones: 'Microondas: 5 min.' },
-            'mila_pollo': { titulo: 'Milanesas de Pollo', ingredientes: '• Pechuga fresca\n• Calabaza asada', nutricion: '495 kcal', alergenos: 'TRIGO, HUEVO', instrucciones: 'Microondas: 4 min.' },
-            'tirabuzones': { titulo: 'Tirabuzones Crema', ingredientes: '• Sémola\n• Crema ligera', nutricion: '510 kcal', alergenos: 'TRIGO, LECHE', instrucciones: 'Microondas: 4 min.' },
-            'tarta_jq': { titulo: 'Tarta Jamón y Queso', ingredientes: '• Masa Casera\n• JYQ Muzzarella', nutricion: '480 kcal', alergenos: 'TRIGO, LECHE', instrucciones: 'Horno 8 min.' },
-            'carne_horno': { titulo: 'Carne al Horno', ingredientes: '• Cocción lenta\n• Papas rústicas', nutricion: '560 kcal', alergenos: 'S/ALÉRGENOS', instrucciones: 'Microondas: 5 min.' },
-            'chow_fan': { titulo: 'Chow Fan Pollo', ingredientes: '• Arroz salteado\n• Vegetales', nutricion: '505 kcal', alergenos: 'SOJA, HUEVO', instrucciones: 'Microondas: 4 min.' },
-            'pastel_calabaza': { titulo: 'Pastel de Calabaza', ingredientes: '• Pollo desmechado\n• Calabaza', nutricion: '440 kcal', alergenos: 'LECHE', instrucciones: 'Microondas: 5 min.' },
-            'canelones_ricota': { titulo: 'Canelones de Ricota', ingredientes: '• Masa casera de panqueques\n• Rellenos de ricota fresca\n• Salsa fileto / blanca', nutricion: '510 kcal', alergenos: 'TRIGO, LECHE, HUEVO', instrucciones: 'Microondas: 4 min.' },
-            'suprema': { titulo: 'Suprema Napolitana', ingredientes: '• Pechuga rebozada\n• Muzzarella', nutricion: '570 kcal', alergenos: 'TRIGO, LECHE', instrucciones: 'Microondas: 5 min.' },
-            'burritos': { titulo: 'Burritos de Carne', ingredientes: '• Tortilla trigo\n• Carne y arroz', nutricion: '525 kcal', alergenos: 'TRIGO', instrucciones: 'Microondas: 3 min.' },
-            'empanadas': { titulo: 'Empanadas de Pollo', ingredientes: '• Masa horneada\n• Pollo jugoso', nutricion: '510 kcal', alergenos: 'TRIGO, HUEVO', instrucciones: 'Horno 8 min.' }
+            'mila_carne': {
+                titulo: 'Milanesitas de Carne al Horno c/ Puré Mixto',
+                ingredientes: '• Nalga vacuna magra rebozada (pan rallado y huevo)\n• Puré mixto natural de papa y calabaza\n• Toque de manteca, leche y condimentos suaves',
+                nutricion: '520 kcal (Porción ~400 g)',
+                alergenos: 'TRIGO, HUEVO, LÁCTEOS',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 a 7 min.'
+            },
+            'penne_bolo': {
+                titulo: 'Penne Rigate c/ Bolognesa Casera',
+                ingredientes: '• Pasta seca Penne Rigate de sémola\n• Salsa bolognesa con carne vacuna magra picada\n• Tomate natural triturado, cebolla, zanahoria y laurel',
+                nutricion: '560 kcal (Porción ~400 g)',
+                alergenos: 'TRIGO',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 a 7 min.'
+            },
+            'nuggets': {
+                titulo: 'Nuggets de Pollo Caseros c/ Batatas Asadas',
+                ingredientes: '• Pechuga de pollo fresca procesada y rebozada (sin aditivos)\n• Cubitos de batata dulce horneados con aceite de oliva suave',
+                nutricion: '465 kcal (Porción ~380 g)',
+                alergenos: 'TRIGO, HUEVO',
+                tiempoAmbiente: '3 min.',
+                tiempoFreezer: '5 a 6 min.'
+            },
+            'pastel_papa': {
+                titulo: 'Pastel de Papa Casero',
+                ingredientes: '• Relleno de carne vacuna magra salteada con cebolla y morrón suave\n• Puré natural de papa cremoso gratinado',
+                nutricion: '580 kcal (Porción ~420 g)',
+                alergenos: 'LÁCTEOS, HUEVO',
+                tiempoAmbiente: '4 min.',
+                tiempoFreezer: '7 a 8 min.'
+            },
+            'risotto': {
+                titulo: 'Risotto de Pollo y Vegetales',
+                ingredientes: '• Arroz doble carolina cremoso en caldo casero\n• Cubitos de pechuga de pollo, calabaza, arvejas y zanahoria\n• Toque de queso rallado suave',
+                nutricion: '510 kcal (Porción ~400 g)',
+                alergenos: 'LÁCTEOS',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 a 7 min.'
+            },
+            'suprema_horno': {
+                titulo: 'Suprema al Horno c/ Papas Naturales',
+                ingredientes: '• Pechuga de pollo entera dorada al horno con hierbas suaves\n• Guarnición de papas en cubos horneadas sin fritura',
+                nutricion: '470 kcal (Porción ~400 g)',
+                alergenos: 'SIN INGREDIENTES ALÉRGENOS DIRECTOS (Elaborado en cocina donde se manipula trigo, huevo, lácteos y soja)',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 min.'
+            },
+            'noquis': {
+                titulo: 'Ñoquis Pomodoro',
+                ingredientes: '• Ñoquis caseros de papa natural y harina seleccionada\n• Salsa fileto artesanal de tomate maduro y albahaca fresca',
+                nutricion: '460 kcal (Porción ~400 g)',
+                alergenos: 'TRIGO, HUEVO',
+                tiempoAmbiente: '3 min.',
+                tiempoFreezer: '5 a 6 min.'
+            },
+            'tarta_choclo': {
+                titulo: 'Tarta de Choclo Cremoso',
+                ingredientes: '• Masa casera horneada\n• Relleno de choclo dulce en grano y cremoso\n• Queso muzzarella, huevo y condimentos suaves',
+                nutricion: '480 kcal (Porción ~380 g)',
+                alergenos: 'TRIGO, LÁCTEOS, HUEVO',
+                tiempoAmbiente: '3 min.',
+                tiempoFreezer: '5 a 6 min.'
+            },
+            'cazuela': {
+                titulo: 'Cazuela de Pollo c/ Calabaza y Arroz',
+                ingredientes: '• Trozos tiernos de pechuga de pollo cocidos en su jugo\n• Cubos de calabaza dulce, zanahoria y arroz blanco',
+                nutricion: '470 kcal (Porción ~400 g)',
+                alergenos: 'SIN INGREDIENTES ALÉRGENOS DIRECTOS (Elaborado en cocina donde se manipula trigo, huevo, lácteos y soja)',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 a 7 min.'
+            },
+            'albondigas': {
+                titulo: 'Albóndigas en Salsa c/ Puré de Papa',
+                ingredientes: '• Albóndigas caseras de carne vacuna magra en salsa de tomate natural\n• Puré cremoso de papas naturales',
+                nutricion: '530 kcal (Porción ~400 g)',
+                alergenos: 'TRIGO, HUEVO, LÁCTEOS',
+                tiempoAmbiente: '4 min.',
+                tiempoFreezer: '7 min.'
+            },
+            'mila_pollo': {
+                titulo: 'Milanesas de Pollo c/ Puré de Calabaza',
+                ingredientes: '• Suprema de pollo fresca rebozada y cocida al horno\n• Puré natural de calabaza asada',
+                nutricion: '490 kcal (Porción ~400 g)',
+                alergenos: 'TRIGO, HUEVO',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 a 7 min.'
+            },
+            'tirabuzones': {
+                titulo: 'Tirabuzones a la Crema de Vegetales',
+                ingredientes: '• Pasta tirabuzón de sémola\n• Salsa cremosa ligera con zanahoria, zapallito y brócoli tierno',
+                nutricion: '510 kcal (Porción ~400 g)',
+                alergenos: 'TRIGO, LÁCTEOS',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 min.'
+            },
+            'tarta_jq': {
+                titulo: 'Tarta de Jamón y Queso',
+                ingredientes: '• Masa casera dorada al horno\n• Jamón cocido natural seleccionado, queso muzzarella y ligue de huevo',
+                nutricion: '485 kcal (Porción ~380 g)',
+                alergenos: 'TRIGO, LÁCTEOS, HUEVO',
+                tiempoAmbiente: '3 min.',
+                tiempoFreezer: '5 a 6 min.'
+            },
+            'carne_horno': {
+                titulo: 'Carne al Horno c/ Papas Rústicas',
+                ingredientes: '• Corte vacuno magro (roast beef / paleta) braseado en cocción lenta\n• Papas rústicas horneadas con romero suave',
+                nutricion: '545 kcal (Porción ~400 g)',
+                alergenos: 'SIN INGREDIENTES ALÉRGENOS DIRECTOS (Elaborado en cocina donde se manipula trigo, huevo, lácteos y soja)',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 a 7 min.'
+            },
+            'chow_fan': {
+                titulo: 'Chow Fan de Pollo',
+                ingredientes: '• Arroz salteado al wok con cubitos de pechuga de pollo\n• Huevo revuelto, zanahoria, arvejas, cebolla de verdeo y toque de salsa de soja',
+                nutricion: '505 kcal (Porción ~400 g)',
+                alergenos: 'SOJA, HUEVO',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 min.'
+            },
+            'pastel_calabaza': {
+                titulo: 'Pastel de Calabaza y Pollo',
+                ingredientes: '• Pechuga de pollo desmechada y jugosa con vegetales suaves\n• Cobertura de puré natural de calabaza horneada',
+                nutricion: '445 kcal (Porción ~400 g)',
+                alergenos: 'LÁCTEOS',
+                tiempoAmbiente: '4 min.',
+                tiempoFreezer: '7 min.'
+            },
+            'canelones_ricota': {
+                titulo: 'Canelones de Ricota c/ Salsa Rosa',
+                ingredientes: '• Masa casera fina de panqueques\n• Relleno de ricota fresca magra y queso rallado\n• Salsa rosa suave (fileto natural y crema ligera)',
+                nutricion: '515 kcal (Porción ~400 g)',
+                alergenos: 'TRIGO, LÁCTEOS, HUEVO',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 a 7 min.'
+            },
+            'suprema': {
+                titulo: 'Suprema Napolitana c/ Guarnición',
+                ingredientes: '• Pechuga de pollo rebozada al horno\n• Cubierta con salsa de tomate natural, queso muzzarella y orégano',
+                nutricion: '560 kcal (Porción ~400 g)',
+                alergenos: 'TRIGO, HUEVO, LÁCTEOS',
+                tiempoAmbiente: '3 a 4 min.',
+                tiempoFreezer: '6 a 7 min.'
+            },
+            'burritos': {
+                titulo: 'Burritos de Carne',
+                ingredientes: '• Tortilla de trigo suave rellena de carne vacuna desmechada\n• Arroz, morrón asado, cebolla caramelizada y queso fundido',
+                nutricion: '525 kcal (Porción ~380 g)',
+                alergenos: 'TRIGO, LÁCTEOS',
+                tiempoAmbiente: '3 min.',
+                tiempoFreezer: '5 a 6 min.'
+            },
+            'empanadas': {
+                titulo: 'Empanadas de Pollo Horneadas',
+                ingredientes: '• Masa criolla horneada (sin fritura)\n• Relleno jugoso de pechuga de pollo, cebolla, morrón, huevo duro y condimentos suaves',
+                nutricion: '475 kcal (Porción 3 unidades ~360 g)',
+                alergenos: 'TRIGO, HUEVO',
+                tiempoAmbiente: '3 min.',
+                tiempoFreezer: '5 a 6 min.'
+            }
         };
 
         function openModal(key) {
             const data = infoPlatos[key];
             if (!data) return;
             document.getElementById('modalBody').innerHTML = `
-                <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">${data.titulo}</h2>
-                <p><strong>Ingredientes:</strong><br>${data.ingredientes.replace(/\n/g, '<br>')}</p><br>
-                <p><strong>Nutrición:</strong><br>${data.nutricion}</p>
-                <p style="color:red; font-size:0.8rem; margin:10px 0;">CONTIENE: ${data.alergenos}</p>
-                <p><strong>Regeneración:</strong><br>${data.instrucciones}</p>
+                <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px; font-size:1.5rem;">${data.titulo}</h2>
+                
+                <p style="text-align:left; font-size:0.9rem; margin-bottom:12px;">
+                    <strong style="color:var(--verde);">Ingredientes:</strong><br>
+                    ${data.ingredientes.replace(/\n/g, '<br>')}
+                </p>
+
+                <p style="text-align:left; font-size:0.9rem; margin-bottom:12px;">
+                    <strong style="color:var(--verde);">Aporte Nutricional:</strong> ${data.nutricion}
+                </p>
+
+                <div style="background:#fdf2f2; border:1px solid #f5c6cb; border-radius:6px; padding:8px 12px; margin-bottom:15px; text-align:left;">
+                    <p style="color:#a71d2a; font-size:0.78rem; font-weight:600; margin:0;">
+                        <i class="fa-solid fa-triangle-exclamation"></i> ALÉRGENOS: ${data.alergenos}
+                    </p>
+                </div>
+
+                <div style="background:var(--blanco); border-left:4px solid var(--trigo); border-radius:6px; padding:12px 15px; text-align:left; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+                    <p style="font-weight:600; color:var(--verde); font-size:0.88rem; margin-bottom:6px;">
+                        <i class="fa-solid fa-fire-burner" style="color:var(--trigo);"></i> Regeneración en Microondas (Envase BPA-Free):
+                    </p>
+                    <ul style="list-style:none; padding:0; margin:0; font-size:0.85rem; color:var(--texto);">
+                        <li style="margin-bottom:4px;">🌡️ <strong>A temperatura ambiente / heladera:</strong> ${data.tiempoAmbiente}</li>
+                        <li style="margin-bottom:6px;">❄️ <strong>Congelado (directo del freezer):</strong> ${data.tiempoFreezer} (pausar a mitad de tiempo)</li>
+                    </ul>
+                    <p style="font-size:0.75rem; color:#666; margin:4px 0 0 0; font-style:italic;">
+                        *Tip: Entreabrir o perforar levemente la tapa antes de calentar a potencia media-alta.
+                    </p>
+                </div>
             `;
             document.getElementById('infoModal').style.display = "block";
         }
