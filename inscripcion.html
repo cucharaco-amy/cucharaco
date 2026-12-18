@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Inscripción - Cuchara & Co.</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=1.2">
+    <link rel="stylesheet" href="style.css?v=1.3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         .form-section { border-bottom: 1px solid var(--trigo); margin-bottom: 30px; padding-bottom: 10px; margin-top: 20px; }
@@ -27,7 +27,6 @@
         .row .form-group { flex: 1; }
         .hidden { display: none; }
 
-        /* Estilos para el Carrito y Modal */
         #seccionCarrito { border-radius: 8px; overflow: hidden; }
         #cantSemanas:focus { border-color: var(--verde); outline: none; }
 
@@ -57,7 +56,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="https://wa.me/5491131445518" target="_blank" class="nav-whatsapp">
+                    <a href="https://wa.me/5491131445518" target="_blank" rel="noopener noreferrer" class="nav-whatsapp">
                         <i class="fa-brands fa-whatsapp" style="color: #25D366;"></i>
                     </a>
                 </li>
@@ -84,37 +83,37 @@
                     <div class="form-section"><h3>Datos del Cliente</h3></div>
                     <div class="form-group">
                         <label>Nombre y Apellido del Responsable</label>
-                        <input type="text" name="Responsable_Nombre" id="inputNombreResponsable" required placeholder="Nombre completo">
+                        <input type="text" name="Responsable_Nombre" id="inputNombreResponsable" maxlength="120" required placeholder="Nombre completo">
                     </div>
                     <div class="row">
                         <div class="form-group">
                             <label>Teléfono (WhatsApp)</label>
-                            <input type="tel" name="Contacto_Telefono" required placeholder="Ej: 11 1234-5678">
+                            <input type="tel" name="Contacto_Telefono" maxlength="40" required placeholder="Ej: 11 1234-5678">
                         </div>
                         <div class="form-group">
                             <label>Dirección de Entrega</label>
-                            <input type="text" name="Entrega_Direccion" required placeholder="Calle y altura">
+                            <input type="text" name="Entrega_Direccion" maxlength="150" required placeholder="Calle y altura">
                         </div>
                     </div>
                     <div class="form-group">
                         <label>Localidad y Referencias</label>
-                        <input type="text" name="Entrega_Localidad" placeholder="Ej: Lanús Oeste - Portón Negro">
+                        <input type="text" name="Entrega_Localidad" maxlength="150" placeholder="Ej: Lanús Oeste - Portón Negro">
                     </div>
 
                     <div id="seccionAlumno">
                         <div class="form-section"><h3>Datos del Alumno</h3></div>
                         <div class="form-group">
                             <label>Nombre y Apellido del Alumno</label>
-                            <input type="text" name="Alumno_Nombre" id="inputAlumnoNombre" required placeholder="Nombre del estudiante">
+                            <input type="text" name="Alumno_Nombre" id="inputAlumnoNombre" maxlength="120" required placeholder="Nombre del estudiante">
                         </div>
                         <div class="row">
                             <div class="form-group">
                                 <label>Colegio</label>
-                                <input type="text" name="Alumno_Colegio" id="inputAlumnoColegio" required placeholder="Institución">
+                                <input type="text" name="Alumno_Colegio" id="inputAlumnoColegio" maxlength="120" required placeholder="Institución">
                             </div>
                             <div class="form-group">
                                 <label>Año / Grado</label>
-                                <input type="text" name="Alumno_Grado" id="inputAlumnoGrado" required placeholder="Ej: 4to Primaria">
+                                <input type="text" name="Alumno_Grado" id="inputAlumnoGrado" maxlength="60" required placeholder="Ej: 4to Primaria">
                             </div>
                         </div>
                     </div>
@@ -123,16 +122,16 @@
                     <div class="row">
                         <div class="form-group">
                             <label>¿Alergias?</label>
-                            <input type="text" name="Salud_Alergias" placeholder="Maní, frutos secos, etc.">
+                            <input type="text" name="Salud_Alergias" maxlength="200" placeholder="Maní, frutos secos, etc.">
                         </div>
                         <div class="form-group">
                             <label>¿Intolerancias?</label>
-                            <input type="text" name="Salud_Intolerancias" placeholder="Lactosa, Gluten, etc.">
+                            <input type="text" name="Salud_Intolerancias" maxlength="200" placeholder="Lactosa, Gluten, etc.">
                         </div>
                     </div>
                     <div class="form-group">
                         <label>Observaciones Adicionales</label>
-                        <textarea name="Salud_Observaciones" rows="3" placeholder="Ej: Preferencias, porciones, detalles de entrega..."></textarea>
+                        <textarea name="Salud_Observaciones" rows="3" maxlength="400" placeholder="Ej: Preferencias, porciones, detalles de entrega..."></textarea>
                     </div>
 
                     <div class="form-section"><h3>Detalles de Contratación</h3></div>
@@ -193,7 +192,7 @@
                 
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                     <label style="font-weight: 600; color: #333;">Semanas a adquirir:</label>
-                    <input type="number" id="cantSemanas" value="1" min="1" onchange="sincronizarDesdeCarrito()" style="width: 70px; padding: 8px; border: 1px solid var(--trigo); text-align: center;">
+                    <input type="number" id="cantSemanas" value="1" min="1" max="52" onchange="sincronizarDesdeCarrito()" style="width: 70px; padding: 8px; border: 1px solid var(--trigo); text-align: center;">
                 </div>
 
                 <div style="display: flex; justify-content: space-between; font-weight: 600; font-size: 1.4rem; color: var(--verde); background: #f9f9f9; padding: 15px;">
@@ -247,7 +246,7 @@
             precioSemanal = tarifa.semanal;
             precioMensual = tarifa.mensual;
 
-            const semanas = Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1);
+            const semanas = Math.min(52, Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1));
             const total = calcularMonto(semanas);
             const totalFormateado = `$${total.toLocaleString('es-AR')}`;
 
@@ -266,13 +265,14 @@
         }
 
         function sincronizarDesdeForm() {
-            const semanasElegidas = parseInt(document.getElementById('selectorSemanas').value) || 1;
+            const semanasElegidas = Math.min(52, Math.max(1, parseInt(document.getElementById('selectorSemanas').value) || 1));
             document.getElementById('cantSemanas').value = semanasElegidas;
             sincronizarCalculos();
         }
 
         function sincronizarDesdeCarrito() {
-            const semanasCarrito = Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1);
+            const semanasCarrito = Math.min(52, Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1));
+            document.getElementById('cantSemanas').value = semanasCarrito;
             const selectorSemanas = document.getElementById('selectorSemanas');
             if ([1, 2, 3, 4].includes(semanasCarrito)) {
                 selectorSemanas.value = String(semanasCarrito);
@@ -324,6 +324,9 @@
                 if (result === "CUPO_LLENO") {
                     alert("Lo sentimos, hemos alcanzado el cupo máximo de 25 clientes.");
                     restaurarBoton(btnSubmit);
+                } else if (result === "DATOS_INCOMPLETOS") {
+                    alert("Por favor, verifica que el nombre, teléfono y dirección estén completos.");
+                    restaurarBoton(btnSubmit);
                 } else {
                     restaurarBoton(btnSubmit);
                     prepararPopup();
@@ -340,7 +343,7 @@
             const plan = document.getElementById('selectorPlan').value;
             const infoDiv = document.getElementById('infoPlanDinamica');
             const tarifa = TARIFAS[plan];
-            const semanas = Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1);
+            const semanas = Math.min(52, Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1));
             const total = calcularMonto(semanas);
 
             infoDiv.innerHTML = `
@@ -366,20 +369,20 @@
 
         function enviarPedidoWhatsApp() {
             const form = document.getElementById('inscriptionForm');
-            const responsable = document.getElementById('inputNombreResponsable').value;
-            const semanas = Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1);
+            const responsable = document.getElementById('inputNombreResponsable').value.trim();
+            const semanas = Math.min(52, Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1));
             const total = calcularMonto(semanas);
             const pago = document.getElementById('selectorPago').value;
             
-            const mensajeWS = `*Pedido de Inscripción - Cuchara %26 Co*%0A` +
-                              `*Cliente:* ${responsable}%0A` +
-                              `*Plan:* ${planFinal}%0A` +
-                              `*Semanas:* ${semanas}%0A` +
-                              `*Total:* $${total.toLocaleString('es-AR')}%0A` +
-                              `*Método de Pago:* ${pago}%0A%0A` +
-                              `_Por favor, envíenme los datos para concretar el pago._`;
+            const textoWS = `*Pedido de Inscripción - Cuchara & Co*\n` +
+                            `*Cliente:* ${responsable}\n` +
+                            `*Plan:* ${planFinal}\n` +
+                            `*Semanas:* ${semanas}\n` +
+                            `*Total:* $${total.toLocaleString('es-AR')}\n` +
+                            `*Método de Pago:* ${pago}\n\n` +
+                            `_Por favor, envíenme los datos para concretar el pago._`;
 
-            window.open(`https://wa.me/5491131445518?text=${mensajeWS}`, '_blank');
+            window.open(`https://wa.me/5491131445518?text=${encodeURIComponent(textoWS)}`, '_blank', 'noopener,noreferrer');
             alert("¡Pedido enviado por WhatsApp!");
             
             form.reset();
