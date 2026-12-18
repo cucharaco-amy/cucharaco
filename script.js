@@ -18,7 +18,7 @@ async function verificarCupo() {
 
         if (data.disponible) {
             titulo.innerText = "¡Prueba Piloto Abierta!";
-            mensaje.innerText = `Estamos buscando a nuestros primeros 25 clientes. ¡Aún quedan cupos disponibles!`;
+            mensaje.innerText = "Estamos buscando a nuestros primeros 25 clientes. ¡Aún quedan cupos disponibles!";
             accion.innerHTML = `<a href="inscripcion.html" class="btn-primary">INSCRIBIRME AHORA</a>`;
         } else {
             titulo.innerText = "Cupos Completados";
@@ -79,13 +79,13 @@ function enviarCambioWhatsApp() {
         return;
     }
 
-    const mensaje = `*Solicitud de Cambio de Menú - Cuchara %26 Co*%0A` +
-                    `*Cliente:* ${nombre}%0A` +
-                    `*Nuevo Plato:* ${plato}%0A` +
-                    `*Costo adicional:* $4.000%0A%0A` +
-                    `_Enviado según términos de frescura (Cierre Miércoles 20hs)._`;
+    const texto = `*Solicitud de Cambio de Menú - Cuchara & Co*\n` +
+                  `*Cliente:* ${nombre}\n` +
+                  `*Nuevo Plato:* ${plato}\n` +
+                  `*Costo adicional:* $4.000\n\n` +
+                  `_Enviado según términos de frescura (Cierre Miércoles 20hs)._`;
 
-    window.open(`https://wa.me/5491131445518?text=${mensaje}`, '_blank');
+    window.open(`https://wa.me/5491131445518?text=${encodeURIComponent(texto)}`, '_blank', 'noopener,noreferrer');
     cerrarModalCambio();
 }
 
