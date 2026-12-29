@@ -167,7 +167,13 @@
                         </div>
                     </div>
 
+                    <div class="form-group">
+                        <label>Menú / Semana Inicial Correspondiente</label>
+                        <input type="text" id="previewSemanaMenu" readonly style="background: #f4f4f4; font-weight: 600; color: var(--trigo);">
+                    </div>
+
                     <input type="hidden" name="Monto_Total" id="inputMontoTotal">
+                    <input type="hidden" name="Semana_Menu" id="inputSemanaMenu">
 
                     <button type="submit" class="btn-primary" style="width: 100%; border: none; cursor: pointer; padding: 20px; margin-top: 30px; font-size: 1rem; letter-spacing: 2px;">
                         CONFIRMAR ALTA DE SERVICIO
@@ -211,6 +217,7 @@
         <p style="letter-spacing: 2px; color: var(--crema); font-size: 0.7rem; font-weight: 600;">© 2027 CUCHARA & CO. — BUENOS AIRES</p>
     </footer>
 
+    <script src="script.js?v=4.3"></script>
     <script>
         const TARIFAS = {
             "Promo Lanzamiento": {
@@ -250,13 +257,24 @@
             const total = calcularMonto(semanas);
             const totalFormateado = `$${total.toLocaleString('es-AR')}`;
 
+            const semanaInfo = typeof obtenerSemanaActiva === 'function'
+                ? obtenerSemanaActiva()
+                : { nombre: "Semana 1: Clásicos" };
+
+            const etiquetaSemana = semanas === 1
+                ? `${semanaInfo.nombre}`
+                : (semanas >= 4 ? `Ciclo completo (${semanas} semanas - inicia en ${semanaInfo.nombre})` : `Inicia en ${semanaInfo.nombre} (${semanas} semanas)`);
+
             document.getElementById('previewTotalForm').value = totalFormateado;
             document.getElementById('inputMontoTotal').value = total;
             document.getElementById('montoTotal').innerText = totalFormateado;
+            document.getElementById('previewSemanaMenu').value = etiquetaSemana;
+            document.getElementById('inputSemanaMenu').value = etiquetaSemana;
 
             const tienePromoMensual = semanas >= 4;
             document.getElementById('detalleItems').innerHTML = `
                 <p style="font-size: 1.1rem; margin-bottom: 5px;"><strong>${planFinal}</strong></p>
+                <p style="color: var(--trigo); font-size: 0.9rem; font-weight: 600; margin-bottom: 5px;">${etiquetaSemana}</p>
                 <p style="color: #666; font-size: 0.9rem;">
                     Combo semanal: $${precioSemanal.toLocaleString('es-AR')}
                     ${tienePromoMensual ? `<br><span style="color: var(--verde); font-weight: 600;">✓ Combo Mensual aplicado ($${precioMensual.toLocaleString('es-AR')} c/ 4 semanas)</span>` : ''}
@@ -302,10 +320,10 @@
             sincronizarCalculos();
         }
 
-        window.onload = function() {
+        window.addEventListener('load', function() {
             toggleCampos();
             sincronizarCalculos();
-        };
+        });
 
         document.getElementById('inscriptionForm').onsubmit = function(e) {
             e.preventDefault();
@@ -345,13 +363,15 @@
             const tarifa = TARIFAS[plan];
             const semanas = Math.min(52, Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1));
             const total = calcularMonto(semanas);
+            const semanaMenu = document.getElementById('inputSemanaMenu').value;
 
             infoDiv.innerHTML = `
                 <h2 style="color:var(--verde); font-family:'Playfair Display'; margin-bottom:15px;">${tarifa.titulo}</h2>
                 <p style="margin-bottom:10px;"><em>Trabajamos por combos semanales y mensuales (sin venta individual).</em></p>
                 <p><strong>Combo Semanal (5 viandas):</strong> $${tarifa.semanal.toLocaleString('es-AR')}</p>
                 <p><strong>Combo Mensual (20 viandas / 4 semanas):</strong> $${tarifa.mensual.toLocaleString('es-AR')}</p>
-                <p style="margin-top:10px;"><strong>Semanas seleccionadas:</strong> ${semanas} (Total: <strong>$${total.toLocaleString('es-AR')}</strong>)</p>
+                <p style="margin-top:10px;"><strong>Menú correspondiente:</strong> ${semanaMenu}</p>
+                <p><strong>Semanas seleccionadas:</strong> ${semanas} (Total: <strong>$${total.toLocaleString('es-AR')}</strong>)</p>
                 <p><strong>Cambio de menú:</strong> Hasta 1 por semana (adicional <strong>$4.000</strong>).</p>
                 <p><strong>Cierre de pedidos y cambios:</strong> Miércoles 20:00 hs.</p>
                 <p><strong>Día de entrega:</strong> Domingos por la tarde.</p>
@@ -373,11 +393,13 @@
             const semanas = Math.min(52, Math.max(1, parseInt(document.getElementById('cantSemanas').value) || 1));
             const total = calcularMonto(semanas);
             const pago = document.getElementById('selectorPago').value;
+            const semanaMenu = document.getElementById('inputSemanaMenu').value;
             
             const textoWS = `*Pedido de Inscripción - Cuchara & Co*\n` +
                             `*Cliente:* ${responsable}\n` +
                             `*Plan:* ${planFinal}\n` +
                             `*Semanas:* ${semanas}\n` +
+                            `*Menú:* ${semanaMenu}\n` +
                             `*Total:* $${total.toLocaleString('es-AR')}\n` +
                             `*Método de Pago:* ${pago}\n\n` +
                             `_Por favor, envíenme los datos para concretar el pago._`;
